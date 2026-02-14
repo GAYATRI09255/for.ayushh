@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Ayush 💙</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: 'Comic Sans MS', cursive;
+            overflow: hidden;
+            text-align: center;
+            color: white;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            cursor: none; /* Hide default cursor */
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+            animation: moveStars 200s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 10000px 5000px; }
+        }
+
+        h1 {
+            font-size: 44px;
+            color: #ffc6ff;
+            text-shadow: 0 0 15px #ffb6ff;
+        }
+
+        img {
+            width: 280px;
+            margin: 20px 0;
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #00c853, #69f0ae);
+            color: white;
+        }
+
+        #noBtn {
+            background: linear-gradient(45deg, #d50000, #ff5252);
+            color: white;
+            position: relative;
+        }
+
+        /* ✨ Glowing Cursor */
+        .cursor-glow {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255,198,255,0.9) 0%, rgba(255,198,255,0.3) 40%, transparent 70%);
+            box-shadow: 0 0 20px #ffc6ff, 0 0 40px #ffb6ff;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: transform 0.05s linear;
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div id="content">
+    <h1 id="question">BUBUUU will you be my Valentine? 💕</h1>
+    <img id="cuteImg" src="firstpage.gif">
+
+    <div>
+        <button id="yesBtn">Yes 💚</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+</div>
+
+<audio id="music1" loop>
+    <source src="music1.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="music2" loop>
+    <source src="music2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const music1 = document.getElementById("music1");
+    const music2 = document.getElementById("music2");
+
+    // 🎵 Start Music1 from 37 seconds
+    function startMusic1() {
+        music1.currentTime = 37;
+        music1.volume = 1;
+        music1.play().catch(() => {
+            document.body.addEventListener("click", function once() {
+                music1.currentTime = 37;
+                music1.play();
+                document.body.removeEventListener("click", once);
+            });
+        });
+    }
+
+    window.addEventListener("load", startMusic1);
+
+    // 🎬 Crossfade
+    function crossfadeToMusic2() {
+        let fadeOut = setInterval(() => {
+            if (music1.volume > 0.05) {
+                music1.volume -= 0.05;
+            } else {
+                clearInterval(fadeOut);
+                music1.pause();
+            }
+        }, 100);
+
+        music2.volume = 0;
+        music2.currentTime = 0;
+        music2.play();
+
+        let fadeIn = setInterval(() => {
+            if (music2.volume < 0.95) {
+                music2.volume += 0.05;
+            } else {
+                clearInterval(fadeIn);
+            }
+        }, 100);
+    }
+
+    const question = document.getElementById("question");
+    const cuteImg = document.getElementById("cuteImg");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const content = document.getElementById("content");
+
+    let step = 0;
+    let yesSize = 20;
+
+    const pages = [
+        { text: "Are you sure BUBUUU? 🥺", img: "secondpage.gif" },
+        { text: "Really sure? 😭", img: "thirdpage.gif" },
+        { text: "Pookie please... 🥹", img: "fourth.gif" },
+        { text: "You will break my heart 💔", img: "fifth.gif" },
+        { text: "Last chance mister 😤💖", img: "sixth.gif" }
+    ];
+
+    noBtn.addEventListener("click", function() {
+        if (step < pages.length) {
+            question.innerText = pages[step].text;
+            cuteImg.src = pages[step].img;
+
+            yesSize += 18;
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = (yesSize/2) + "px " + yesSize + "px";
+
+            step++;
+
+            if (step === pages.length) {
+                noBtn.style.position = "absolute";
+                noBtn.addEventListener("mouseenter", function() {
+                    const maxX = window.innerWidth - noBtn.offsetWidth;
+                    const maxY = window.innerHeight - noBtn.offsetHeight;
+                    noBtn.style.left = Math.random() * maxX + "px";
+                    noBtn.style.top = Math.random() * maxY + "px";
+                });
+            }
+        }
+    });
+
+    yesBtn.addEventListener("click", function() {
+
+        crossfadeToMusic2();
+
+        content.innerHTML = `
+            <img src="yes.gif" style="width:320px; margin-bottom:20px;">
+            <h1 style="font-size:70px; color:#ffc6ff;">HE SAID YESSS 💙😭</h1>
+            <h2>Under the stars… it was always us 💫💖</h2>
+            <h3>Gayatri ❤️ Ayush Forever ♾️🌌</h3>
+        `;
+
+        confetti({ particleCount: 300, spread: 120, origin: { y: 0.6 } });
+    });
+
+    /* ✨ GLOWING CURSOR */
+    const glowCursor = document.createElement("div");
+    glowCursor.classList.add("cursor-glow");
+    document.body.appendChild(glowCursor);
+
+    document.addEventListener("mousemove", (e) => {
+        glowCursor.style.left = e.clientX + "px";
+        glowCursor.style.top = e.clientY + "px";
+    });
+</script>
+
+</body>
+</html>
